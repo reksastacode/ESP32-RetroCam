@@ -26,6 +26,18 @@ Compared to the original `v1.2` release, this firmware adds:
   - Polls `/status` (`frames` + `seq`) every second on the Shoot screen so physical shutter shots update the web viewfinder automatically.
 - SD file handle fixes: properly closes `File` and directory handles across SD operations (`clearRollFolder`, `developCurrentRoll`, `/list`, `/rolls`) to prevent VFS handle exhaustion over long sessions.
 
+## Web UI screens
+
+The entire web interface is embedded in `esp32cam_camera-v1.2/html_main.h` and served directly by the ESP32-CAM at `http://192.168.4.1`.
+
+| Shoot (Ready) | Anti-Shake Countdown | Load Film |
+| :---: | :---: | :---: |
+| ![Shoot Ready](docs/screenshots/shoot-ready.png) | ![Anti-Shake Capture](docs/screenshots/shoot-antishake.png) | ![Load Film](docs/screenshots/load-film.png) |
+
+| Roll Archive | Lightbox & Filmstrip | Settings |
+| :---: | :---: | :---: |
+| ![Roll Archive](docs/screenshots/roll-archive.png) | ![Lightbox](docs/screenshots/lightbox.png) | ![Settings](docs/screenshots/settings.png) |
+
 ## Features
 
 - Self-hosted Web UI: runs entirely on the ESP32-CAM over its own Wi-Fi Access Point (`192.168.4.1`). No internet connection or mobile app required.
@@ -204,6 +216,8 @@ Once the camera is already flashed with an OTA-capable partition scheme (such as
 │   ├── led.ino                    # Flash and status LED feedback helpers
 │   ├── html_main.h                # Embedded v2 Web UI (PROGMEM)
 │   └── html_ota.h                 # Embedded OTA update page (PROGMEM)
+├── docs/
+│   └── screenshots/               # Web UI preview screenshots
 ├── Filmrolls/                     # Vector film canister assets (SVG)
 ├── LICENSE                        # MIT License
 └── README.md
