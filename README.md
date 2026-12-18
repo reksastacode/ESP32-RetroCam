@@ -4,6 +4,10 @@ A standalone Wi-Fi point-and-shoot camera built on the AI-Thinker ESP32-CAM (`OV
 
 This repository is an enhanced fork and UI redesign of [Charm-Cam](https://github.com/FRSname/charm-cam.git) by **FRSname**. All original firmware architecture, hardware design, and 3D printable enclosure files originate from that repository.
 
+<p align="center">
+  <img src="docs/camera.jpeg" alt="ESP32-RetroCam assembled in its 3D-printed black enclosure" width="420" />
+</p>
+
 ## Credits and 3D printable enclosure
 
 Full credit goes to **FRSname** for creating the original **Charm-Cam** project:
@@ -28,7 +32,7 @@ Compared to the original `v1.2` release, this firmware adds:
 
 ## Web UI screens
 
-The entire web interface is embedded in `esp32cam_camera-v1.2/html_main.h` and served directly by the ESP32-CAM at `http://192.168.4.1`.
+The entire web interface is embedded in `firmware/html_main.h` and served directly by the ESP32-CAM at `http://192.168.4.1`.
 
 | Shoot (Ready) | Anti-Shake Countdown | Load Film |
 | :---: | :---: | :---: |
@@ -37,6 +41,18 @@ The entire web interface is embedded in `esp32cam_camera-v1.2/html_main.h` and s
 | Roll Archive | Lightbox & Filmstrip | Settings |
 | :---: | :---: | :---: |
 | ![Roll Archive](docs/screenshots/roll-archive.png) | ![Lightbox](docs/screenshots/lightbox.png) | ![Settings](docs/screenshots/settings.png) |
+
+## Sample photos
+
+Frames captured with the ESP32-RetroCam and saved directly to the microSD card.
+
+<table>
+  <tr>
+    <td><img src="docs/sample-corridor.jpeg" alt="Dim indoor corridor shot" width="220" /></td>
+    <td><img src="docs/sample-window-bw.jpeg" alt="Black-and-white window with silhouettes" width="220" /></td>
+    <td><img src="docs/sample-traffic-light.jpeg" alt="Indoor traffic light prop beside a window" width="220" /></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -148,7 +164,7 @@ Because the OV2640 uses an electronic rolling shutter and slows down exposure in
    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
    ```
 3. Install **`esp32` by Espressif Systems** via **Tools -> Board -> Boards Manager**.
-4. Open `esp32cam_camera-v1.2/esp32cam_camera-v1.2.ino`.
+4. Open `firmware/firmware.ino`.
 5. Configure **Tools**:
    - **Board**: `AI Thinker ESP32-CAM`
    - **Partition Scheme**: `Minimal SPIFFS (1.9MB APP with OTA / 128KB SPIFFS)` *(required for wireless OTA updates)*
@@ -165,17 +181,17 @@ Because the OV2640 uses an electronic rolling shutter and slows down exposure in
   compile `
   --fqbn "esp32:esp32:esp32cam:PartitionScheme=min_spiffs" `
   --output-dir ".\build" `
-  ".\esp32cam_camera-v1.2"
+  ".\firmware"
 ```
 
 ### Option C: Wireless OTA update (no cables needed)
 
 Once the camera is already flashed with an OTA-capable partition scheme (such as `Minimal SPIFFS`):
 
-1. Export the compiled binary (`esp32cam_camera-v1.2.ino.bin`; do **not** use `.merged.bin`, `.bootloader.bin`, or `.partitions.bin`).
+1. Export the compiled binary (`firmware.ino.bin`; do **not** use `.merged.bin`, `.bootloader.bin`, or `.partitions.bin`).
 2. Connect to the camera's Wi-Fi hotspot (`Charm-Cam`).
 3. Open `http://192.168.4.1/update` (or **Settings -> Firmware update**).
-4. Select `esp32cam_camera-v1.2.ino.bin` and click **Upload Firmware**. The ESP32-CAM will reboot automatically when complete.
+4. Select `firmware.ino.bin` and click **Upload Firmware**. The ESP32-CAM will reboot automatically when complete.
 
 ## HTTP endpoints reference
 
@@ -206,8 +222,8 @@ Once the camera is already flashed with an OTA-capable partition scheme (such as
 
 ```text
 .
-├── esp32cam_camera-v1.2/
-│   ├── esp32cam_camera-v1.2.ino   # Main sketch, setup/loop, physical shutter state machine
+├── firmware/
+│   ├── firmware.ino               # Main sketch, setup/loop, physical shutter state machine
 │   ├── config.h                   # GPIO pins, AP defaults, roll size, rotation, anti-shake defaults
 │   ├── camera.ino                 # OV2640 init, CAMERA_GRAB_LATEST, UXGA/SXGA & gain tuning
 │   ├── storage.ino                # SD_MMC init, PSRAM /latest staging, EXIF writer, roll ops
@@ -217,6 +233,8 @@ Once the camera is already flashed with an OTA-capable partition scheme (such as
 │   ├── html_main.h                # Embedded v2 Web UI (PROGMEM)
 │   └── html_ota.h                 # Embedded OTA update page (PROGMEM)
 ├── docs/
+│   ├── camera.jpeg                # Assembled ESP32-RetroCam photo
+│   ├── sample-*.jpeg              # Sample photos captured with the camera
 │   └── screenshots/               # Web UI preview screenshots
 ├── Filmrolls/                     # Vector film canister assets (SVG)
 ├── LICENSE                        # MIT License
